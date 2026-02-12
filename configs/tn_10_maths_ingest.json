@@ -1,0 +1,81 @@
+{
+  "dataset_name": "tn_10_maths",
+  "metadata": {
+    "board": "Samacheer",
+    "grade": 10,
+    "subject": "Mathematics",
+    "language": "English",
+    "source": "www.tntextbooks.in"
+  },
+  "patterns": {
+    "chapter_title_patterns": [
+      "^Chapter\\s+(\\d+)",
+      "^(\\d+\\.\\d+)\\s+([A-Z][^\\n]{5,80})",
+      "^([A-Z][A-Z\\s]{10,60})$"
+    ],
+    "section_patterns": [
+      "^(\\d+\\.\\d+(?:\\.\\d+)?)\\s+([A-Za-z][^\\n]{5,80})"
+    ],
+    "unit_exercise_patterns": [
+      "^Unit Exercise\\s*[-–]?\\s*(\\d+\\.\\d+)",
+      "^Exercise\\s+(\\d+\\.\\d+)"
+    ],
+    "example_patterns": [
+      "^Example\\s+(\\d+\\.\\d+)",
+      "^Illustration\\s+(\\d+)"
+    ],
+    "exercise_patterns": [
+      "^Exercise\\s+(\\d+\\.\\d+)",
+      "^\\((i+|\\d+)\\)",
+      "^\\d+\\.\\s+"
+    ],
+    "solution_patterns": [
+      "^Solution\\s*:?",
+      "^Answer\\s*:?"
+    ],
+    "note_patterns": [
+      "^Note\\s*:?",
+      "^Remember\\s*:?"
+    ],
+    "activity_patterns": [
+      "^Activity\\s+(\\d+)",
+      "^Try This"
+    ],
+    "progress_check_patterns": [
+      "^Progress Check"
+    ],
+    "thinking_corner_patterns": [
+      "^Thinking Corner"
+    ],
+    "do_you_know_patterns": [
+      "^DO YOU KNOW\\??",
+      "^Did you know\\??"
+    ]
+  },
+  "cleaning": {
+    "strip_tntextbooks_footer": true,
+    "strip_indesign_lines": true,
+    "remove_page_numbers": true,
+    "page_num_re": "^(?:Page\\s+)?(\\d+|[ivxlcdm]+)\\s*$",
+    "min_line_length": 3,
+    "collapse_whitespace": true
+  },
+  "chunking": {
+    "max_chunk_tokens": 512,
+    "overlap_tokens": 50,
+    "formula_boundary_protection": true,
+    "step_aware_chunking": true,
+    "preserve_exercise_trees": true
+  },
+  "symbols": {
+    "math_symbols": [
+      "α", "β", "γ", "θ", "π", "Σ", "∫", "∂", "∇",
+      "≤", "≥", "≠", "≈", "∞", "√", "∛", "∜",
+      "∈", "∉", "⊂", "⊃", "∪", "∩", "∅",
+      "→", "⇒", "⇔", "∴", "∵",
+      "°", "′", "″", "⊥", "∥", "∠", "△", "∟"
+    ],
+    "operators": ["+", "-", "×", "÷", "=", "<", ">", "±", "∓"],
+    "brackets": ["(", ")", "[", "]", "{", "}", "⟨", "⟩"]
+  }
+}

@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:7.0
+    container_name: examsmith-mongodb
+    restart: always
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: password123
+      MONGO_INITDB_DATABASE: examsmith_rag
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - examsmith-network
+
+  api:
+    build: .
+    container_name: examsmith-api
+    restart: always
+    ports:
+      - "8000:8000"
+    environment:
+      MONGODB_URI: mongodb://admin:password123@mongodb:27017/
+      MONGODB_DATABASE: examsmith_rag
+      API_HOST: 0.0.0.0
+      API_PORT: 8000
+    depends_on:
+      - mongodb
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    networks:
+      - examsmith-network
+
+volumes:
+  mongodb_data:
+
+networks:
+  examsmith-network:
+    driver: bridge

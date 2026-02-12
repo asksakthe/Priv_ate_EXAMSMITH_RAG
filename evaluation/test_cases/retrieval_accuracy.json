@@ -1,0 +1,17 @@
+[
+  {
+    "query": "solve quadratic equations",
+    "expected_chapter": 3,
+    "expected_type": "worked_example"
+  },
+  {
+    "query": "properties of triangles",
+    "expected_chapter": 4,
+    "expected_type": "concept"
+  },
+  {
+    "query": "trigonometric ratios",
+    "expected_chapter": 6,
+    "expected_type": "formula"
+  }
+]

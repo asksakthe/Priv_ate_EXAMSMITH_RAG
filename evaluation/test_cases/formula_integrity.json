@@ -1,0 +1,14 @@
+[
+  {
+    "query": "quadratic formula",
+    "expected_formula": "x = (-b ± √(b² - 4ac)) / 2a"
+  },
+  {
+    "query": "pythagorean theorem",
+    "expected_formula": "a² + b² = c²"
+  },
+  {
+    "query": "area of circle",
+    "expected_formula": "A = πr²"
+  }
+]
